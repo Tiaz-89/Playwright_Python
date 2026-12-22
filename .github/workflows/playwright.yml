@@ -39,4 +39,4 @@ jobs:
 
       - name: Run Playwright tests
         run: |
-          python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }}
+          python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }} --html=reports/report.html --self-contained-html
