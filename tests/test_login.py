@@ -25,4 +25,4 @@ def test_valid_login(screenshot_on_failure):
     valid_login = LoginPage(page)
     
     valid_login.login("standard_user","secret_sauce")
-    expect(page.locator(".title")).to_have_text("Products")
+    expect(page.locator(".title")).to_have_text("Products!!")
