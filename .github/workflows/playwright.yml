@@ -12,6 +12,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,11 +32,11 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.browser }}
 
       - name: Create reports directory
         run: mkdir -p reports
 
       - name: Run Playwright tests
         run: |
-          python -m pytest -v -s tests/ --disable-warnings
+          python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }}
