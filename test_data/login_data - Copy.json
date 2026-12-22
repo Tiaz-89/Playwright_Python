@@ -1,0 +1,17 @@
+{
+    "valid_login": {
+        "username": "tomsmith",
+        "password": "SuperSecretPassword!",
+        "expected": "You logged into a secure area!"
+    },
+    "invalid_username": {
+        "username": "wronguser",
+        "password": "SuperSecretPassword!",
+        "expected": "Your username is invalid!"
+    },
+    "invalid_password": {
+        "username": "tomsmith",
+        "password": "wrongpassword",
+        "expected": "Your password is invalid!"
+    }
+}

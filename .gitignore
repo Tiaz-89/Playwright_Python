@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+
+# Test reports
+reports/
+test-results/
+playwright-report/
+
+# Playwright traces
+*.zip
+
+# VS Code
+.vscode/
+
+# Virtual environment
+venv/
+.venv/
+
+# Playwright authentication state
+auth.json
+storage_state.json
+
+# Downloaded test artifacts
+downloads/
+
