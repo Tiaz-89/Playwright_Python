@@ -19,7 +19,8 @@ def test_invalid_login(page,username,password):
     expect(invalid_login.error_message_locator()).to_have_text("Epic sadface: Username and password do not match any user in this service")
 
 @pytest.mark.smoke
-def test_valid_login(page):
+def test_valid_login(screenshot_on_failure):
+    page = screenshot_on_failure
     page.goto("https://www.saucedemo.com/")
     valid_login = LoginPage(page)
     

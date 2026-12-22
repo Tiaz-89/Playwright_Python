@@ -55,33 +55,33 @@ def app_url(request):
 #     logged_in.login(username,password) 
 #     return page
 
-# @pytest.hookimpl(hookwrapper=True)
-# def pytest_runtest_makereport(item, call):
-#     outcome = yield
-#     report = outcome.get_result()
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
 
-#     setattr(item, "rep_" + report.when, report)
+    setattr(item, "rep_" + report.when, report)
 
 
-# @pytest.fixture
-# def screenshot_on_failure(request, page):
-#     yield page
+@pytest.fixture
+def screenshot_on_failure(request, page):
+    yield page
 
-#     if hasattr(request.node, "rep_call"):
-#         if request.node.rep_call.failed:
-#             screenshot_dir = (
-#                 Path(__file__).resolve().parent
-#                 / "reports"
-#                 / "screenshots"
-#             )
+    if hasattr(request.node, "rep_call"):
+        if request.node.rep_call.failed:
+            screenshot_dir = (
+                Path(__file__).resolve().parent
+                / "reports"
+                / "screenshots"
+            )
 
-#             screenshot_dir.mkdir(parents=True, exist_ok=True)
+            screenshot_dir.mkdir(parents=True, exist_ok=True)
 
-#             screenshot_path = screenshot_dir / f"{request.node.name}.png"
+            screenshot_path = screenshot_dir / f"{request.node.name}.png"
 
-#             page.screenshot(path=str(screenshot_path))
+            page.screenshot(path=str(screenshot_path))
 
-#             print(f"Screenshot saved: {screenshot_path}")
+            print(f"Screenshot saved: {screenshot_path}")
 
 
 # @pytest.fixture

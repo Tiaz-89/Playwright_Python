@@ -39,7 +39,7 @@ jobs:
 
       - name: Run Playwright tests
         run: |
-          python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }} --html=reports/report.html --self-contained-html
+          python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }} --html=reports/report.html --self-contained-html --tracing retain-on-failure
 
       - name: Upload HTML report
         if: always()
@@ -47,4 +47,22 @@ jobs:
         with:
           name: playwright-report-${{ matrix.browser }}
           path: reports/report.html
+          retention-days: 7
+
+      - name: Upload failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-${{ matrix.browser }}
+          path: reports/screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Playwright traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-${{ matrix.browser }}
+          path: test-results/
+          if-no-files-found: ignore
           retention-days: 7
