@@ -240,29 +240,15 @@ def checkout_page(cart_page):
     return checkout
 
 
-# Task: Create and clean up a temporary test file
-# Create a pytest fixture named temporary_test_data that:
-# 1. Creates a temporary text file before the test.
-# 2. Writes some test data into the file.
-# 3. Returns the file path to the test.
-# 4. After the test finishes, deletes the temporary file.
-# Write a test named test_temporary_data that:
-# - Receives the fixture.
-# - Verifies that the file exists.
-# - Reads the file and verifies its contents.
-# One additional requirement: Make sure the file is deleted even if an assertion fails.
-
-# Try implementing it yourself. I'll review your code when you share it.
-
 @pytest.fixture
 def temporary_test_data():
-    fname = "test_data.txt"
-    with open(fname, "w") as file:
+    file_path = Path.cwd() / "test_data.txt"
+    with open(file_path, "w") as file:
         file.write("Username: test_user")
         file.write("\nEmail: test@example.com")
 
-    yield os.getcwd()+"\\"+fname
+    yield file_path
 
-    os.remove(fname)
-    if not os.path.exists(fname):
+    if file_path.exists():
+        file_path.unlink()
         print("File deleted successfully")

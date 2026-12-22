@@ -47,9 +47,13 @@ def test_invalid_info(page):
 def test_end_to_end(inventory_page):
     expect(inventory_page.page).to_have_url("https://www.saucedemo.com/cart.html")
     cart = CartPage(inventory_page.page)
+
+    expect(cart.cart_item).to_have_count(2)
     assert cart.get_cart_product_count() == 2
 
     cart.remove_product_from_cart("Sauce Labs Onesie")
+
+    expect(cart.cart_item).to_have_count(1)
     assert cart.get_cart_product_count() == 1
 
     cart.proceed_to_checkout()

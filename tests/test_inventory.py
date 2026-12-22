@@ -8,9 +8,8 @@ def test_verify_header(page):
     valid_login.login("standard_user","secret_sauce")
     expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
     inventory = InventoryPage(page)
-    product = inventory.product_heading()
-    # expect(product).to_have_text("Products")
-    expect(product).to_be_visible()
+    expect(inventory.inventory_items).to_have_count(6)
+    assert inventory.get_product_count() == 6
 
 def test_product_count(page):
     page.goto("https://www.saucedemo.com/")
@@ -18,6 +17,7 @@ def test_product_count(page):
     valid_login.login("standard_user","secret_sauce")
     expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
     inventory = InventoryPage(page)
+    expect(inventory.inventory_items).to_have_count(6)
     assert inventory.get_product_count() == 6
 
 def test_add_to_cart(page):
