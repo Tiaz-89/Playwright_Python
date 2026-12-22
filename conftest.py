@@ -62,13 +62,11 @@ def pytest_runtest_makereport(item, call):
 
     setattr(item, "rep_" + report.when, report)
 
+    if report.when == "call" and report.failed:
 
-@pytest.fixture
-def screenshot_on_failure(request, page):
-    yield page
+        page = item.funcargs.get("page")
 
-    if hasattr(request.node, "rep_call"):
-        if request.node.rep_call.failed:
+        if page:
             screenshot_dir = (
                 Path(__file__).resolve().parent
                 / "reports"
@@ -77,11 +75,24 @@ def screenshot_on_failure(request, page):
 
             screenshot_dir.mkdir(parents=True, exist_ok=True)
 
-            screenshot_path = screenshot_dir / f"{request.node.name}.png"
+            screenshot_name = (
+                item.nodeid
+                .replace("/", "_")
+                .replace("\\", "_")
+                .replace("::", "_")
+                .replace("[", "_")
+                .replace("]", "_")
+                + ".png"
+            )
 
-            page.screenshot(path=str(screenshot_path))
+            screenshot_path = screenshot_dir / screenshot_name
 
-            print(f"Screenshot saved: {screenshot_path}")
+            try:
+                page.screenshot(path=str(screenshot_path))
+                print(f"Screenshot saved: {screenshot_path}")
+
+            except Exception as error:
+                print(f"Screenshot capture failed: {error}")
 
 
 # @pytest.fixture
