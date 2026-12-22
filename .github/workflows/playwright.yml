@@ -40,3 +40,11 @@ jobs:
       - name: Run Playwright tests
         run: |
           python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }} --html=reports/report.html --self-contained-html
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: reports/report.html
+          retention-days: 7
