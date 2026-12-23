@@ -5,11 +5,9 @@ from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from pathlib import Path
+from dotenv import load_dotenv
 
-
-# from dotenv import load_dotenv
-# from playwright.sync_api import sync_playwright
-# load_dotenv()
+load_dotenv()
 
 # @pytest.fixture
 # def open_example(page):
@@ -37,15 +35,15 @@ def app_url(request):
     env_url = data[env]["base_url"]
     return env_url
 
-# @pytest.fixture
-# def credentials():
-#     uname = os.environ.get("APP_USERNAME")
-#     pwd = os.environ.get("APP_PASSWORD")
+@pytest.fixture
+def credentials():
+    uname = os.environ.get("SAUCE_USERNAME")
+    pwd = os.environ.get("SAUCE_PASSWORD")
 
-#     if not uname or not pwd:
-#         pytest.fail("Username or password environment variable is missing")
+    if not uname or not pwd:
+        pytest.fail("Username or password environment variable is missing")
 
-#     return uname,pwd
+    return uname,pwd
 
 # @pytest.fixture
 # def logged_in_page(page, app_url, credentials):
@@ -201,14 +199,9 @@ def test_user():
 
 
 @pytest.fixture
-def logged_in_page(page):
-    test_data_path = Path(__file__).resolve().parent /"test_data" /"login_data.json"
-
-    with open (test_data_path,"r") as file:
-        data = json.load(file)
-        username = data["valid_user"]["username"]
-        password = data["valid_user"]["password"]
-
+def logged_in_page(page, credentials):
+    
+    username,password = credentials
     page.goto("https://www.saucedemo.com/")
 
     login = LoginPage(page)

@@ -26,14 +26,6 @@ def test_add_products_to_cart(logged_in_page):
     expect(cart.get_cart_heading()).to_have_text("Your Cart")
     assert cart.get_cart_product_count() == len(products)
 
-# def test_remove_product_from_cart(cart_page):
-#     cart = CartPage(cart_page)
-#     expect(cart.get_cart_heading()).to_have_text("Your Cart")
-#     assert cart.get_cart_product_count() == 2
-
-#     cart.remove_product_from_cart("Sauce Labs Backpack")
-#     assert cart.get_cart_product_count() == 1
-#     expect(cart.product()).to_have_text("Sauce Labs Onesie")
 
 def test_remove_product_from_cart(cart_page):
     cart = cart_page

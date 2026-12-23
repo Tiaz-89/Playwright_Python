@@ -43,6 +43,9 @@ jobs:
         run: mkdir -p reports
 
       - name: Run Playwright tests
+        env:
+          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
         run: |
           python -m pytest -v -s tests/ --disable-warnings --browser=${{ matrix.browser }} --html=reports/report.html --self-contained-html --tracing retain-on-failure
 
